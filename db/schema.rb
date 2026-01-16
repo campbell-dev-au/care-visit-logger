@@ -10,7 +10,20 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_01_16_232524) do
+ActiveRecord::Schema[8.1].define(version: 2026_01_16_233219) do
+  create_table "care_visits", force: :cascade do |t|
+    t.time "arrival_time"
+    t.integer "client_id", null: false
+    t.datetime "created_at", null: false
+    t.time "departure_time"
+    t.text "notes"
+    t.text "tasks_completed"
+    t.datetime "updated_at", null: false
+    t.date "visit_date"
+    t.string "visit_type"
+    t.index ["client_id"], name: "index_care_visits_on_client_id"
+  end
+
   create_table "clients", force: :cascade do |t|
     t.text "address"
     t.text "care_notes"
@@ -21,4 +34,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_01_16_232524) do
     t.string "phone"
     t.datetime "updated_at", null: false
   end
+
+  add_foreign_key "care_visits", "clients"
 end
