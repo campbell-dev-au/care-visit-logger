@@ -1,24 +1,53 @@
-# README
+# Care Visit Logger
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A Ruby on Rails practice project for tracking care visits for aged care clients.
 
-Things you may want to cover:
+## About
 
-* Ruby version
+This application covers core Rails concepts including:
 
-* System dependencies
+- Models with ActiveRecord associations
+- Model validations and custom methods
+- RESTful controllers with nested resources
+- ERB views with forms and partials
+- Database migrations and seeds
 
-* Configuration
+## Technology
 
-* Database creation
+- Ruby 3.3
+- Rails 8
+- SQLite3
+- ERB templating
+- Tailwindcss 3.3
+- DaisyUI 4.12
 
-* Database initialization
+## Features
 
-* How to run the test suite
+- **Client Management**: Create, view, edit, and delete client profiles
+- **Care Visit Logging**: Record visit details including date, time, type, and tasks
+- **Dashboard**: View recent visits and statistics
 
-* Services (job queues, cache servers, search engines, etc.)
+## Getting Started
 
-* Deployment instructions
+### Prerequisites
 
-* ...
+- Ruby 3.0 or higher
+- Bundler
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/campbell-dev-au/care_visit_logger.git
+cd care_visit_logger
+
+# Install dependencies
+bundle install
+
+# Setup database
+rails db:create db:migrate db:seed
+
+# Start the server
+rails server
+
+Visit `http://localhost:3000` to use the application.
