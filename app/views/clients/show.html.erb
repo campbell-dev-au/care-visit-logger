@@ -1,88 +1,171 @@
 <% content_for :title, @client.full_name %>
 
+<!-- Breadcrumb -->
 <div class="mb-6">
-  <%= link_to "← Back to Clients", clients_path, class: "link link-primary" %>
+  <%= link_to clients_path, class: "inline-flex items-center gap-2 text-gray-500 hover:text-teal-600 transition-colors" do %>
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+    </svg>
+    Back to Clients
+  <% end %>
 </div>
 
-<div class="card bg-base-100 shadow-xl mb-6">
+<!-- Client Header Card -->
+<div class="card bg-white shadow-md border border-gray-100 rounded-2xl mb-6">
   <div class="card-body">
-    <h1 class="text-3xl font-bold mb-4"><%= @client.full_name %></h1>
-
-    <div class="flex flex-col gap-3 mb-4">
-      <div class="flex gap-2">
-        <span class="font-semibold">Date of Birth:</span>
-        <span>
-          <%= @client.date_of_birth&.strftime("%d %B %Y") %>
-          <% if @client.age %>
-            (<%= @client.age %>
-            years old)
-          <% end %>
-        </span>
-      </div>
-
-      <div class="flex gap-2">
-        <span class="font-semibold">Phone:</span>
-        <span><%= @client.phone || "Not provided" %></span>
-      </div>
-
-      <div class="flex gap-2">
-        <span class="font-semibold">Address:</span>
-        <span><%= @client.address || "Not provided" %></span>
-      </div>
-
-      <% if @client.care_notes.present? %>
-        <div class="flex flex-col gap-1">
-          <span class="font-semibold">Care Notes:</span>
-          <div><%= simple_format(@client.care_notes) %></div>
+    <div class="flex flex-col md:flex-row md:items-start gap-6">
+      <!-- Avatar -->
+      <div class="avatar placeholder">
+        <div class="<%= avatar_color(@client.full_name) %> text-white rounded-2xl w-20 h-20">
+          <span class="text-2xl font-bold"><%= avatar_initials(@client.full_name) %></span>
         </div>
-      <% end %>
-    </div>
+      </div>
 
-    <div class="flex gap-2">
-      <%= link_to "Edit", edit_client_path(@client), class: "btn btn-secondary" %>
-      <%= link_to "Delete",
-      client_path(@client),
-      data: {
-        turbo_method: :delete,
-        turbo_confirm: "Are you sure you want to delete this client?",
-      },
-      class: "btn btn-error" %>
+      <!-- Client Info -->
+      <div class="flex-1">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
+          <div>
+            <h1 class="text-2xl font-bold text-gray-800"><%= @client.full_name %></h1>
+            <% if @client.age %>
+              <p class="text-gray-500"><%= @client.age %> years old</p>
+            <% end %>
+          </div>
+          <div class="flex gap-2">
+            <%= link_to edit_client_path(@client), class: "btn btn-outline btn-sm gap-2 border-gray-300 text-gray-600 hover:bg-gray-100 hover:border-gray-300" do %>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+              </svg>
+              Edit
+            <% end %>
+            <%= link_to client_path(@client),
+              data: { turbo_method: :delete, turbo_confirm: "Are you sure you want to delete #{@client.full_name}? This will also delete all their care visits." },
+              class: "btn btn-outline btn-sm gap-2 border-rose-300 text-rose-600 hover:bg-rose-50 hover:border-rose-300" do %>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+              Delete
+            <% end %>
+          </div>
+        </div>
+
+        <!-- Contact Details -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="flex items-center gap-3">
+            <div class="p-2 bg-gray-100 rounded-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+            </div>
+            <div>
+              <div class="text-xs text-gray-500 uppercase tracking-wide">Phone</div>
+              <div class="text-gray-800 font-medium"><%= @client.phone.presence || "Not provided" %></div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="p-2 bg-gray-100 rounded-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div>
+              <div class="text-xs text-gray-500 uppercase tracking-wide">Date of Birth</div>
+              <div class="text-gray-800 font-medium"><%= @client.date_of_birth&.strftime("%d %B %Y") || "Not provided" %></div>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 md:col-span-2">
+            <div class="p-2 bg-gray-100 rounded-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <div>
+              <div class="text-xs text-gray-500 uppercase tracking-wide">Address</div>
+              <div class="text-gray-800 font-medium"><%= @client.address.presence || "Not provided" %></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
 
-<div class="card bg-base-100 shadow-xl">
+<!-- Care Notes Card (if present) -->
+<% if @client.care_notes.present? %>
+  <div class="card bg-amber-50 border border-amber-200 rounded-2xl mb-6">
+    <div class="card-body">
+      <div class="flex items-start gap-3">
+        <div class="p-2 bg-amber-100 rounded-lg">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-semibold text-amber-800 mb-2">Care Notes</h3>
+          <div class="text-amber-900 prose prose-sm max-w-none">
+            <%= simple_format(@client.care_notes) %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+<!-- Care Visits Card -->
+<div class="card bg-white shadow-md border border-gray-100 rounded-2xl">
   <div class="card-body">
-    <div class="flex justify-between items-center mb-4">
-      <h2 class="card-title text-2xl">Care Visits</h2>
-      <%= link_to "Log New Visit",
-      new_client_care_visit_path(@client),
-      class: "btn btn-primary" %>
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+      <div>
+        <h2 class="text-xl font-bold text-gray-800">Care Visits</h2>
+        <p class="text-gray-500 text-sm">
+          <% visit_count = @client.care_visits.count %>
+          <%= visit_count %> visit<%= visit_count == 1 ? '' : 's' %> recorded
+        </p>
+      </div>
+      <%= link_to new_client_care_visit_path(@client), class: "btn bg-teal-500 hover:bg-teal-600 text-white border-none gap-2" do %>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+        </svg>
+        Log New Visit
+      <% end %>
     </div>
 
     <% if @care_visits.any? %>
       <div class="overflow-x-auto">
-        <table class="table table-zebra">
+        <table class="table">
           <thead>
-            <tr>
-              <th>Date</th>
-              <th>Time</th>
-              <th>Type</th>
-              <th>Duration</th>
-              <th>Actions</th>
+            <tr class="border-b border-gray-200 bg-gray-50/50">
+              <th class="text-gray-600 font-semibold">Date</th>
+              <th class="text-gray-600 font-semibold">Time</th>
+              <th class="text-gray-600 font-semibold">Type</th>
+              <th class="text-gray-600 font-semibold">Duration</th>
+              <th></th>
             </tr>
           </thead>
           <tbody>
             <% @care_visits.each do |visit| %>
-              <tr>
-                <td><%= visit.visit_date.strftime("%d/%m/%Y") %></td>
-                <td><%= visit.time_range %></td>
-                <td><%= visit.visit_type %></td>
-                <td><%= visit.duration_display %></td>
+              <tr class="hover:bg-gray-50 border-b border-gray-100">
                 <td>
-                  <%= link_to "View",
-                  client_care_visit_path(@client, visit),
-                  class: "btn btn-secondary btn-sm" %>
+                  <div class="text-gray-800 font-medium"><%= visit.visit_date.strftime("%d %b %Y") %></div>
+                  <div class="text-xs text-gray-500"><%= visit.visit_date.strftime("%A") %></div>
+                </td>
+                <td class="text-gray-700"><%= visit.time_range %></td>
+                <td><%= visit_type_badge(visit.visit_type) %></td>
+                <td>
+                  <% if visit.duration_minutes %>
+                    <span class="font-medium text-gray-700"><%= visit.duration_display %></span>
+                  <% else %>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
+                      In progress
+                    </span>
+                  <% end %>
+                </td>
+                <td class="text-right">
+                  <%= link_to client_care_visit_path(@client, visit), class: "btn btn-ghost btn-sm text-teal-600 hover:bg-teal-50" do %>
+                    View →
+                  <% end %>
                 </td>
               </tr>
             <% end %>
@@ -91,14 +174,27 @@
       </div>
 
       <% if @client.care_visits.count > 10 %>
-        <p class="mt-4">
-          <%= link_to "View all #{@client.care_visits.count} visits →",
-          client_care_visits_path(@client),
-          class: "link link-primary" %>
-        </p>
+        <div class="mt-4 text-center">
+          <%= link_to client_care_visits_path(@client), class: "btn btn-outline btn-sm border-teal-500 text-teal-600 hover:bg-teal-500 hover:border-teal-500" do %>
+            View all <%= @client.care_visits.count %> visits →
+          <% end %>
+        </div>
       <% end %>
     <% else %>
-      <p class="text-base-content/70">No care visits recorded yet.</p>
+      <div class="text-center py-8">
+        <div class="p-4 bg-gray-100 rounded-full w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+          </svg>
+        </div>
+        <p class="text-gray-500 mb-4">No care visits recorded yet for <%= @client.first_name %>.</p>
+        <%= link_to new_client_care_visit_path(@client), class: "btn bg-teal-500 hover:bg-teal-600 text-white border-none gap-2" do %>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+          </svg>
+          Log First Visit
+        <% end %>
+      </div>
     <% end %>
   </div>
 </div>

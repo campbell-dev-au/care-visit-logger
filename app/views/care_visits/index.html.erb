@@ -1,58 +1,113 @@
 <% content_for :title, "Care Visits - #{@client.full_name}" %>
 
+<!-- Breadcrumb -->
 <div class="mb-6">
-  <%= link_to "← Back to #{@client.full_name}", client_path(@client), class: "link link-primary" %>
+  <%= link_to client_path(@client), class: "inline-flex items-center gap-2 text-gray-500 hover:text-teal-600 transition-colors" do %>
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+    </svg>
+    Back to <%= @client.full_name %>
+  <% end %>
 </div>
 
-<div class="flex justify-between items-center mb-6">
-  <h1 class="text-3xl font-bold">Care Visits for
-    <%= @client.full_name %></h1>
-  <%= link_to "Log New Visit",
-  new_client_care_visit_path(@client),
-  class: "btn btn-primary" %>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+  <div class="flex items-center gap-4">
+    <div class="avatar placeholder">
+      <div class="<%= avatar_color(@client.full_name) %> text-white rounded-xl w-12">
+        <span class="font-medium"><%= avatar_initials(@client.full_name) %></span>
+      </div>
+    </div>
+    <div>
+      <h1 class="text-2xl font-bold text-gray-800">Care Visits</h1>
+      <p class="text-gray-500">for <%= @client.full_name %></p>
+    </div>
+  </div>
+  <%= link_to new_client_care_visit_path(@client), class: "btn bg-teal-500 hover:bg-teal-600 text-white border-none gap-2" do %>
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+    </svg>
+    Log New Visit
+  <% end %>
 </div>
 
 <% if @care_visits.any? %>
-  <div class="overflow-x-auto">
-    <table class="table table-zebra">
-      <thead>
-        <tr>
-          <th>Date</th>
-          <th>Time</th>
-          <th>Type</th>
-          <th>Duration</th>
-          <th>Tasks</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <% @care_visits.each do |visit| %>
-          <tr>
-            <td><%= visit.formatted_date %></td>
-            <td><%= visit.time_range %></td>
-            <td><%= visit.visit_type %></td>
-            <td><%= visit.duration_display %></td>
-            <td><%= truncate(visit.tasks_completed, length: 40) %></td>
-            <td>
-              <div class="flex gap-2">
-                <%= link_to "View",
-                client_care_visit_path(@client, visit),
-                class: "btn btn-secondary btn-sm" %>
-                <%= link_to "Edit",
-                edit_client_care_visit_path(@client, visit),
-                class: "btn btn-secondary btn-sm" %>
-              </div>
-            </td>
-          </tr>
-        <% end %>
-      </tbody>
-    </table>
+  <div class="card bg-white shadow-md border border-gray-100 rounded-2xl">
+    <div class="card-body p-0">
+      <div class="overflow-x-auto">
+        <table class="table">
+          <thead>
+            <tr class="border-b border-gray-200 bg-gray-50/50">
+              <th class="text-gray-600 font-semibold">Date</th>
+              <th class="text-gray-600 font-semibold">Time</th>
+              <th class="text-gray-600 font-semibold">Type</th>
+              <th class="text-gray-600 font-semibold">Duration</th>
+              <th class="text-gray-600 font-semibold">Tasks</th>
+              <th class="text-gray-600 font-semibold text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @care_visits.each do |visit| %>
+              <tr class="hover:bg-gray-50 border-b border-gray-100">
+                <td>
+                  <div class="text-gray-800 font-medium"><%= visit.visit_date.strftime("%d %b %Y") %></div>
+                  <div class="text-xs text-gray-500"><%= visit.visit_date.strftime("%A") %></div>
+                </td>
+                <td class="text-gray-700"><%= visit.time_range %></td>
+                <td><%= visit_type_badge(visit.visit_type) %></td>
+                <td>
+                  <% if visit.duration_minutes %>
+                    <span class="font-medium text-gray-700"><%= visit.duration_display %></span>
+                  <% else %>
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
+                      In progress
+                    </span>
+                  <% end %>
+                </td>
+                <td class="max-w-xs">
+                  <% if visit.tasks_completed.present? %>
+                    <span class="text-gray-600 text-sm"><%= truncate(visit.tasks_completed, length: 40) %></span>
+                  <% else %>
+                    <span class="text-gray-400 text-sm">—</span>
+                  <% end %>
+                </td>
+                <td class="text-right">
+                  <div class="flex gap-1 justify-end">
+                    <%= link_to client_care_visit_path(@client, visit), class: "btn btn-ghost btn-sm text-teal-600 hover:bg-teal-50" do %>
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      </svg>
+                    <% end %>
+                    <%= link_to edit_client_care_visit_path(@client, visit), class: "btn btn-ghost btn-sm text-gray-600 hover:bg-gray-100" do %>
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                      </svg>
+                    <% end %>
+                  </div>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 <% else %>
-  <div class="card bg-base-100 shadow-xl">
-    <div class="card-body">
-      <p>No care visits recorded for this client yet.</p>
-      <p><%= link_to "Log the first visit", new_client_care_visit_path(@client), class: "link link-primary" %></p>
+  <div class="card bg-white shadow-md border border-gray-100 rounded-2xl">
+    <div class="card-body text-center py-12">
+      <div class="p-4 bg-teal-100 rounded-full w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-teal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-semibold text-gray-800 mb-2">No visits yet</h3>
+      <p class="text-gray-500 mb-4">No care visits recorded for <%= @client.first_name %> yet.</p>
+      <%= link_to new_client_care_visit_path(@client), class: "btn bg-teal-500 hover:bg-teal-600 text-white border-none gap-2" do %>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+        </svg>
+        Log First Visit
+      <% end %>
     </div>
   </div>
 <% end %>

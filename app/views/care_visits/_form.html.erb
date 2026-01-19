@@ -1,78 +1,130 @@
-<%= form_with model: [@client, @care_visit], class: "card bg-base-100 shadow-xl" do |f| %>
-  <div class="card-body">
-    <% if @care_visit.errors.any? %>
-      <div class="alert alert-error mb-4">
+<%= form_with model: [@client, @care_visit], class: "space-y-6" do |f| %>
+  <% if @care_visit.errors.any? %>
+    <div class="bg-rose-50 border border-rose-200 rounded-xl p-4">
+      <div class="flex items-start gap-3">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-rose-500 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
         <div>
-          <strong><%= pluralize(@care_visit.errors.count, "error") %>
-            prevented this visit from being saved:</strong>
-          <ul class="list-disc list-inside mt-2">
+          <h3 class="font-semibold text-rose-800">
+            <%= pluralize(@care_visit.errors.count, "error") %> prevented this visit from being saved:
+          </h3>
+          <ul class="list-disc list-inside mt-2 text-rose-700 text-sm">
             <% @care_visit.errors.full_messages.each do |message| %>
               <li><%= message %></li>
             <% end %>
           </ul>
         </div>
       </div>
+    </div>
+  <% end %>
+
+  <!-- Client Info Banner -->
+  <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-xl">
+    <div class="avatar placeholder">
+      <div class="<%= avatar_color(@client.full_name) %> text-white rounded-lg w-10">
+        <span class="text-sm font-medium"><%= avatar_initials(@client.full_name) %></span>
+      </div>
+    </div>
+    <div>
+      <div class="text-sm text-gray-500">Logging visit for</div>
+      <div class="font-semibold text-gray-800"><%= @client.full_name %></div>
+    </div>
+  </div>
+
+  <!-- Visit Details -->
+  <div class="card bg-white shadow-md border border-gray-100 rounded-2xl">
+    <div class="card-body">
+      <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-teal-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        Visit Details
+      </h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="form-control">
+          <%= f.label :visit_date, class: "label pb-1" do %>
+            <span class="label-text font-medium text-gray-700">Date <span class="text-rose-500">*</span></span>
+          <% end %>
+          <%= f.date_field :visit_date, required: true,
+              class: "input input-bordered bg-white border-gray-300 focus:border-teal-500 focus:ring-teal-500 #{'border-rose-500 bg-rose-50' if @care_visit.errors[:visit_date].any?}" %>
+        </div>
+
+        <div class="form-control">
+          <%= f.label :arrival_time, class: "label pb-1" do %>
+            <span class="label-text font-medium text-gray-700">Arrival Time <span class="text-rose-500">*</span></span>
+          <% end %>
+          <%= f.time_field :arrival_time, required: true,
+              class: "input input-bordered bg-white border-gray-300 focus:border-teal-500 focus:ring-teal-500 #{'border-rose-500 bg-rose-50' if @care_visit.errors[:arrival_time].any?}" %>
+        </div>
+
+        <div class="form-control">
+          <%= f.label :departure_time, class: "label pb-1" do %>
+            <span class="label-text font-medium text-gray-700">Departure Time</span>
+          <% end %>
+          <%= f.time_field :departure_time,
+              class: "input input-bordered bg-white border-gray-300 focus:border-teal-500 focus:ring-teal-500 #{'border-rose-500 bg-rose-50' if @care_visit.errors[:departure_time].any?}" %>
+          <label class="label">
+            <span class="label-text-alt text-gray-500">Leave blank if visit is still in progress</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-control mt-4">
+        <%= f.label :visit_type, class: "label pb-1" do %>
+          <span class="label-text font-medium text-gray-700">Visit Type <span class="text-rose-500">*</span></span>
+        <% end %>
+        <%= f.select :visit_type,
+             CareVisit::VISIT_TYPES.map { |t| [t, t] },
+             { prompt: "Select visit type..." },
+             { required: true, class: "select select-bordered bg-white border-gray-300 focus:border-teal-500 focus:ring-teal-500 #{'border-rose-500 bg-rose-50' if @care_visit.errors[:visit_type].any?}" } %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tasks & Notes -->
+  <div class="card bg-white shadow-md border border-gray-100 rounded-2xl">
+    <div class="card-body">
+      <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        Tasks & Notes
+      </h3>
+
+      <div class="form-control mb-4">
+        <%= f.label :tasks_completed, class: "label pb-1" do %>
+          <span class="label-text font-medium text-gray-700">Tasks Completed</span>
+        <% end %>
+        <%= f.text_area :tasks_completed,
+            rows: 4,
+            placeholder: "List tasks completed during this visit...\n• Assisted with personal care\n• Prepared lunch\n• Light housekeeping",
+            class: "textarea textarea-bordered bg-white border-gray-300 focus:border-teal-500 focus:ring-teal-500 #{'border-rose-500 bg-rose-50' if @care_visit.errors[:tasks_completed].any?}" %>
+      </div>
+
+      <div class="form-control">
+        <%= f.label :notes, class: "label pb-1" do %>
+          <span class="label-text font-medium text-gray-700">Notes</span>
+        <% end %>
+        <%= f.text_area :notes,
+            rows: 3,
+            placeholder: "Any observations, concerns, or comments about this visit...",
+            class: "textarea textarea-bordered bg-white border-gray-300 focus:border-teal-500 focus:ring-teal-500 #{'border-rose-500 bg-rose-50' if @care_visit.errors[:notes].any?}" %>
+        <label class="label">
+          <span class="label-text-alt text-gray-500">Include any important observations or follow-up items.</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="flex flex-col sm:flex-row gap-3">
+    <%= f.submit (@care_visit.persisted? ? "Update Visit" : "Log Visit"),
+        class: "btn bg-teal-500 hover:bg-teal-600 text-white border-none gap-2 order-1 sm:order-none" %>
+    <%= link_to (@care_visit.persisted? ? client_care_visit_path(@client, @care_visit) : client_path(@client)),
+        class: "btn btn-outline border-gray-300 text-gray-600 hover:bg-gray-100 hover:border-gray-300 gap-2" do %>
+      Cancel
     <% end %>
-
-    <div class="form-control mb-4">
-      <%= f.label :visit_date, class: "label" %>
-      <span class="label-text">Visit Date</span>
-      <%= f.date_field :visit_date, required: true, class: "input input-bordered #{'input-error' if @care_visit.errors[:visit_date].any?}" %>
-    </div>
-
-    <div class="form-control mb-4">
-      <%= f.label :arrival_time, class: "label" %>
-      <span class="label-text">Arrival Time</span>
-      <%= f.time_field :arrival_time, required: true, class: "input input-bordered #{'input-error' if @care_visit.errors[:arrival_time].any?}" %>
-    </div>
-
-    <div class="form-control mb-4">
-      <%= f.label :departure_time, class: "label" %>
-      <span class="label-text">Departure Time</span>
-      <%= f.time_field :departure_time, class: "input input-bordered #{'input-error' if @care_visit.errors[:departure_time].any?}" %>
-      <label class="label">
-        <span class="label-text-alt text-base-content/70">Leave blank if visit is still in progress</span>
-      </label>
-    </div>
-
-    <div class="form-control mb-4">
-      <%= f.label :visit_type, class: "label" %>
-      <span class="label-text">Visit Type</span>
-      <%= f.select :visit_type,
-               CareVisit::VISIT_TYPES.map { |t| [t, t] },
-               { prompt: "Select visit type..." },
-               { required: true, class: "select select-bordered #{'select-error' if @care_visit.errors[:visit_type].any?}" } %>
-    </div>
-
-    <div class="form-control mb-4">
-      <%= f.label :tasks_completed, class: "label" %>
-      <span class="label-text">Tasks Completed</span>
-      <%= f.text_area :tasks_completed,
-                  rows: 4,
-                  placeholder: "List tasks completed during this visit...",
-                  class: "textarea textarea-bordered #{'textarea-error' if @care_visit.errors[:tasks_completed].any?}" %>
-    </div>
-
-    <div class="form-control mb-4">
-      <%= f.label :notes, class: "label" %>
-      <span class="label-text">Notes</span>
-      <%= f.text_area :notes,
-                  rows: 3,
-                  placeholder: "Any observations, concerns, or comments...",
-                  class: "textarea textarea-bordered #{'textarea-error' if @care_visit.errors[:notes].any?}" %>
-    </div>
-
-    <div class="flex gap-2 mt-4">
-      <%= f.submit class: "btn btn-primary" %>
-      <%= link_to "Cancel",
-      (
-        if @care_visit.persisted?
-          client_care_visit_path(@client, @care_visit)
-        else
-          client_path(@client)
-        end
-      ),
-      class: "btn btn-secondary" %>
-    </div>
   </div>
 <% end %>

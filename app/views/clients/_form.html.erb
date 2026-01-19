@@ -1,66 +1,112 @@
-<%= form_with model: @client, class: "card bg-base-100 shadow-xl" do |f| %>
-  <div class="card-body">
-    <% if @client.errors.any? %>
-      <div class="alert alert-error mb-4">
+<%= form_with model: @client, class: "space-y-6" do |f| %>
+  <% if @client.errors.any? %>
+    <div class="bg-rose-50 border border-rose-200 rounded-xl p-4">
+      <div class="flex items-start gap-3">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-rose-500 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
         <div>
-          <strong><%= pluralize(@client.errors.count, "error") %>
-            prevented this client from being saved:</strong>
-          <ul class="list-disc list-inside mt-2">
+          <h3 class="font-semibold text-rose-800">
+            <%= pluralize(@client.errors.count, "error") %> prevented this client from being saved:
+          </h3>
+          <ul class="list-disc list-inside mt-2 text-rose-700 text-sm">
             <% @client.errors.full_messages.each do |message| %>
               <li><%= message %></li>
             <% end %>
           </ul>
         </div>
       </div>
+    </div>
+  <% end %>
+
+  <!-- Personal Information -->
+  <div class="card bg-white shadow-md border border-gray-100 rounded-2xl">
+    <div class="card-body">
+      <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-teal-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+        </svg>
+        Personal Information
+      </h3>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="form-control">
+          <%= f.label :first_name, class: "label pb-1" do %>
+            <span class="label-text font-medium text-gray-700">First Name <span class="text-rose-500">*</span></span>
+          <% end %>
+          <%= f.text_field :first_name, required: true, placeholder: "Enter first name",
+              class: "input input-bordered bg-white border-gray-300 focus:border-teal-500 focus:ring-teal-500 #{'border-rose-500 bg-rose-50' if @client.errors[:first_name].any?}" %>
+        </div>
+
+        <div class="form-control">
+          <%= f.label :last_name, class: "label pb-1" do %>
+            <span class="label-text font-medium text-gray-700">Last Name <span class="text-rose-500">*</span></span>
+          <% end %>
+          <%= f.text_field :last_name, required: true, placeholder: "Enter last name",
+              class: "input input-bordered bg-white border-gray-300 focus:border-teal-500 focus:ring-teal-500 #{'border-rose-500 bg-rose-50' if @client.errors[:last_name].any?}" %>
+        </div>
+
+        <div class="form-control">
+          <%= f.label :date_of_birth, class: "label pb-1" do %>
+            <span class="label-text font-medium text-gray-700">Date of Birth <span class="text-rose-500">*</span></span>
+          <% end %>
+          <%= f.date_field :date_of_birth, required: true,
+              class: "input input-bordered bg-white border-gray-300 focus:border-teal-500 focus:ring-teal-500 #{'border-rose-500 bg-rose-50' if @client.errors[:date_of_birth].any?}" %>
+        </div>
+
+        <div class="form-control">
+          <%= f.label :phone, class: "label pb-1" do %>
+            <span class="label-text font-medium text-gray-700">Phone</span>
+          <% end %>
+          <%= f.telephone_field :phone, placeholder: "0412 345 678",
+              class: "input input-bordered bg-white border-gray-300 focus:border-teal-500 focus:ring-teal-500 #{'border-rose-500 bg-rose-50' if @client.errors[:phone].any?}" %>
+        </div>
+      </div>
+
+      <div class="form-control mt-4">
+        <%= f.label :address, class: "label pb-1" do %>
+          <span class="label-text font-medium text-gray-700">Address</span>
+        <% end %>
+        <%= f.text_area :address,
+            rows: 2,
+            placeholder: "Street address, suburb, state, postcode",
+            class: "textarea textarea-bordered bg-white border-gray-300 focus:border-teal-500 focus:ring-teal-500 #{'border-rose-500 bg-rose-50' if @client.errors[:address].any?}" %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Care Notes -->
+  <div class="card bg-white shadow-md border border-gray-100 rounded-2xl">
+    <div class="card-body">
+      <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        Care Notes
+      </h3>
+
+      <div class="form-control">
+        <%= f.label :care_notes, class: "label pb-1" do %>
+          <span class="label-text font-medium text-gray-700">Special requirements, medical conditions, preferences...</span>
+        <% end %>
+        <%= f.text_area :care_notes,
+            rows: 4,
+            placeholder: "Add any important care information that staff should be aware of...",
+            class: "textarea textarea-bordered bg-white border-gray-300 focus:border-teal-500 focus:ring-teal-500 #{'border-rose-500 bg-rose-50' if @client.errors[:care_notes].any?}" %>
+        <label class="label">
+          <span class="label-text-alt text-gray-500">This information will be highlighted on the client's profile.</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="flex flex-col sm:flex-row gap-3">
+    <%= f.submit (@client.persisted? ? "Update Client" : "Create Client"),
+        class: "btn bg-teal-500 hover:bg-teal-600 text-white border-none gap-2 order-1 sm:order-none" %>
+    <%= link_to (@client.persisted? ? client_path(@client) : clients_path),
+        class: "btn btn-outline border-gray-300 text-gray-600 hover:bg-gray-100 hover:border-gray-300 gap-2" do %>
+      Cancel
     <% end %>
-
-    <div class="form-control mb-4">
-      <%= f.label :first_name, class: "label" %>
-      <span class="label-text">First Name</span>
-      <%= f.text_field :first_name, required: true, class: "input input-bordered #{'input-error' if @client.errors[:first_name].any?}" %>
-    </div>
-
-    <div class="form-control mb-4">
-      <%= f.label :last_name, class: "label" %>
-      <span class="label-text">Last Name</span>
-      <%= f.text_field :last_name, required: true, class: "input input-bordered #{'input-error' if @client.errors[:last_name].any?}" %>
-    </div>
-
-    <div class="form-control mb-4">
-      <%= f.label :date_of_birth, class: "label" %>
-      <span class="label-text">Date of Birth</span>
-      <%= f.date_field :date_of_birth, required: true, class: "input input-bordered #{'input-error' if @client.errors[:date_of_birth].any?}" %>
-    </div>
-
-    <div class="form-control mb-4">
-      <%= f.label :phone, class: "label" %>
-      <span class="label-text">Phone</span>
-      <%= f.telephone_field :phone, placeholder: "0412 345 678", class: "input input-bordered #{'input-error' if @client.errors[:phone].any?}" %>
-    </div>
-
-    <div class="form-control mb-4">
-      <%= f.label :address, class: "label" %>
-      <span class="label-text">Address</span>
-      <%= f.text_area :address,
-                  rows: 3,
-                  placeholder: "Street address, suburb, state, postcode",
-                  class: "textarea textarea-bordered #{'textarea-error' if @client.errors[:address].any?}" %>
-    </div>
-
-    <div class="form-control mb-4">
-      <%= f.label :care_notes, class: "label" %>
-      <span class="label-text">Care Notes</span>
-      <%= f.text_area :care_notes,
-                  rows: 4,
-                  placeholder: "Special requirements, medical conditions, preferences...",
-                  class: "textarea textarea-bordered #{'textarea-error' if @client.errors[:care_notes].any?}" %>
-    </div>
-
-    <div class="flex gap-2 mt-4">
-      <%= f.submit class: "btn btn-primary" %>
-      <%= link_to "Cancel",
-      (@client.persisted? ? client_path(@client) : clients_path),
-      class: "btn btn-secondary" %>
-    </div>
   </div>
 <% end %>

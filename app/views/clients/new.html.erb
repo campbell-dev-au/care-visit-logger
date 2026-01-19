@@ -1,10 +1,25 @@
 <% content_for :title, "New Client" %>
 
-<div class="page-actions">
-  <%= link_to "← Back to Clients", clients_path %>
+<!-- Breadcrumb -->
+<div class="mb-6">
+  <%= link_to clients_path, class: "inline-flex items-center gap-2 text-gray-500 hover:text-teal-600 transition-colors" do %>
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+    </svg>
+    Back to Clients
+  <% end %>
 </div>
 
-<div class="card">
-  <h1>New Client</h1>
-  <%= render "form" %>
+<div class="mb-6">
+  <h1 class="text-2xl font-bold text-gray-800 flex items-center gap-3">
+    <div class="p-2 bg-teal-100 rounded-xl">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-teal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+      </svg>
+    </div>
+    New Client
+  </h1>
+  <p class="text-gray-500 mt-1 ml-14">Add a new client to your care roster.</p>
 </div>
+
+<%= render "form" %>
