@@ -1,64 +1,78 @@
-<%= form_with model: [@client, @care_visit], class: "care-visit-form" do |f| %>
-  <% if @care_visit.errors.any? %>
-    <div class="error-messages">
-      <strong><%= pluralize(@care_visit.errors.count, "error") %>
-        prevented this visit from being saved:</strong>
-      <ul>
-        <% @care_visit.errors.full_messages.each do |message| %>
-          <li><%= message %></li>
-        <% end %>
-      </ul>
+<%= form_with model: [@client, @care_visit], class: "card bg-base-100 shadow-xl" do |f| %>
+  <div class="card-body">
+    <% if @care_visit.errors.any? %>
+      <div class="alert alert-error mb-4">
+        <div>
+          <strong><%= pluralize(@care_visit.errors.count, "error") %>
+            prevented this visit from being saved:</strong>
+          <ul class="list-disc list-inside mt-2">
+            <% @care_visit.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      </div>
+    <% end %>
+
+    <div class="form-control mb-4">
+      <%= f.label :visit_date, class: "label" %>
+      <span class="label-text">Visit Date</span>
+      <%= f.date_field :visit_date, required: true, class: "input input-bordered #{'input-error' if @care_visit.errors[:visit_date].any?}" %>
     </div>
-  <% end %>
 
-  <div class="form-group">
-    <%= f.label :visit_date %>
-    <%= f.date_field :visit_date, required: true %>
-  </div>
+    <div class="form-control mb-4">
+      <%= f.label :arrival_time, class: "label" %>
+      <span class="label-text">Arrival Time</span>
+      <%= f.time_field :arrival_time, required: true, class: "input input-bordered #{'input-error' if @care_visit.errors[:arrival_time].any?}" %>
+    </div>
 
-  <div class="form-group">
-    <%= f.label :arrival_time %>
-    <%= f.time_field :arrival_time, required: true %>
-  </div>
+    <div class="form-control mb-4">
+      <%= f.label :departure_time, class: "label" %>
+      <span class="label-text">Departure Time</span>
+      <%= f.time_field :departure_time, class: "input input-bordered #{'input-error' if @care_visit.errors[:departure_time].any?}" %>
+      <label class="label">
+        <span class="label-text-alt text-base-content/70">Leave blank if visit is still in progress</span>
+      </label>
+    </div>
 
-  <div class="form-group">
-    <%= f.label :departure_time %>
-    <%= f.time_field :departure_time %>
-    <small class="text-muted">Leave blank if visit is still in progress</small>
-  </div>
+    <div class="form-control mb-4">
+      <%= f.label :visit_type, class: "label" %>
+      <span class="label-text">Visit Type</span>
+      <%= f.select :visit_type,
+               CareVisit::VISIT_TYPES.map { |t| [t, t] },
+               { prompt: "Select visit type..." },
+               { required: true, class: "select select-bordered #{'select-error' if @care_visit.errors[:visit_type].any?}" } %>
+    </div>
 
-  <div class="form-group">
-    <%= f.label :visit_type %>
-    <%= f.select :visit_type,
-             CareVisit::VISIT_TYPES.map { |t| [t, t] },
-             { prompt: "Select visit type..." },
-             { required: true } %>
-  </div>
+    <div class="form-control mb-4">
+      <%= f.label :tasks_completed, class: "label" %>
+      <span class="label-text">Tasks Completed</span>
+      <%= f.text_area :tasks_completed,
+                  rows: 4,
+                  placeholder: "List tasks completed during this visit...",
+                  class: "textarea textarea-bordered #{'textarea-error' if @care_visit.errors[:tasks_completed].any?}" %>
+    </div>
 
-  <div class="form-group">
-    <%= f.label :tasks_completed %>
-    <%= f.text_area :tasks_completed,
-                rows: 4,
-                placeholder: "List tasks completed during this visit..." %>
-  </div>
+    <div class="form-control mb-4">
+      <%= f.label :notes, class: "label" %>
+      <span class="label-text">Notes</span>
+      <%= f.text_area :notes,
+                  rows: 3,
+                  placeholder: "Any observations, concerns, or comments...",
+                  class: "textarea textarea-bordered #{'textarea-error' if @care_visit.errors[:notes].any?}" %>
+    </div>
 
-  <div class="form-group">
-    <%= f.label :notes %>
-    <%= f.text_area :notes,
-                rows: 3,
-                placeholder: "Any observations, concerns, or comments..." %>
-  </div>
-
-  <div class="actions">
-    <%= f.submit class: "btn btn-primary" %>
-    <%= link_to "Cancel",
-    (
-      if @care_visit.persisted?
-        client_care_visit_path(@client, @care_visit)
-      else
-        client_path(@client)
-      end
-    ),
-    class: "btn btn-secondary" %>
+    <div class="flex gap-2 mt-4">
+      <%= f.submit class: "btn btn-primary" %>
+      <%= link_to "Cancel",
+      (
+        if @care_visit.persisted?
+          client_care_visit_path(@client, @care_visit)
+        else
+          client_path(@client)
+        end
+      ),
+      class: "btn btn-secondary" %>
+    </div>
   </div>
 <% end %>

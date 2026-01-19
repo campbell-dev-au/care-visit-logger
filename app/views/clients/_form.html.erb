@@ -1,55 +1,66 @@
-<%= form_with model: @client, class: "client-form" do |f| %>
-  <% if @client.errors.any? %>
-    <div class="error-messages">
-      <strong><%= pluralize(@client.errors.count, "error") %>
-        prevented this client from being saved:</strong>
-      <ul>
-        <% @client.errors.full_messages.each do |message| %>
-          <li><%= message %></li>
-        <% end %>
-      </ul>
+<%= form_with model: @client, class: "card bg-base-100 shadow-xl" do |f| %>
+  <div class="card-body">
+    <% if @client.errors.any? %>
+      <div class="alert alert-error mb-4">
+        <div>
+          <strong><%= pluralize(@client.errors.count, "error") %>
+            prevented this client from being saved:</strong>
+          <ul class="list-disc list-inside mt-2">
+            <% @client.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      </div>
+    <% end %>
+
+    <div class="form-control mb-4">
+      <%= f.label :first_name, class: "label" %>
+      <span class="label-text">First Name</span>
+      <%= f.text_field :first_name, required: true, class: "input input-bordered #{'input-error' if @client.errors[:first_name].any?}" %>
     </div>
-  <% end %>
 
-  <div class="form-group">
-    <%= f.label :first_name %>
-    <%= f.text_field :first_name, required: true %>
-  </div>
+    <div class="form-control mb-4">
+      <%= f.label :last_name, class: "label" %>
+      <span class="label-text">Last Name</span>
+      <%= f.text_field :last_name, required: true, class: "input input-bordered #{'input-error' if @client.errors[:last_name].any?}" %>
+    </div>
 
-  <div class="form-group">
-    <%= f.label :last_name %>
-    <%= f.text_field :last_name, required: true %>
-  </div>
+    <div class="form-control mb-4">
+      <%= f.label :date_of_birth, class: "label" %>
+      <span class="label-text">Date of Birth</span>
+      <%= f.date_field :date_of_birth, required: true, class: "input input-bordered #{'input-error' if @client.errors[:date_of_birth].any?}" %>
+    </div>
 
-  <div class="form-group">
-    <%= f.label :date_of_birth %>
-    <%= f.date_field :date_of_birth, required: true %>
-  </div>
+    <div class="form-control mb-4">
+      <%= f.label :phone, class: "label" %>
+      <span class="label-text">Phone</span>
+      <%= f.telephone_field :phone, placeholder: "0412 345 678", class: "input input-bordered #{'input-error' if @client.errors[:phone].any?}" %>
+    </div>
 
-  <div class="form-group">
-    <%= f.label :phone %>
-    <%= f.telephone_field :phone, placeholder: "0412 345 678" %>
-  </div>
+    <div class="form-control mb-4">
+      <%= f.label :address, class: "label" %>
+      <span class="label-text">Address</span>
+      <%= f.text_area :address,
+                  rows: 3,
+                  placeholder: "Street address, suburb, state, postcode",
+                  class: "textarea textarea-bordered #{'textarea-error' if @client.errors[:address].any?}" %>
+    </div>
 
-  <div class="form-group">
-    <%= f.label :address %>
-    <%= f.text_area :address,
-                rows: 3,
-                placeholder: "Street address, suburb, state, postcode" %>
-  </div>
+    <div class="form-control mb-4">
+      <%= f.label :care_notes, class: "label" %>
+      <span class="label-text">Care Notes</span>
+      <%= f.text_area :care_notes,
+                  rows: 4,
+                  placeholder: "Special requirements, medical conditions, preferences...",
+                  class: "textarea textarea-bordered #{'textarea-error' if @client.errors[:care_notes].any?}" %>
+    </div>
 
-  <div class="form-group">
-    <%= f.label :care_notes %>
-    <%= f.text_area :care_notes,
-                rows: 4,
-                placeholder:
-                  "Special requirements, medical conditions, preferences..." %>
-  </div>
-
-  <div class="actions">
-    <%= f.submit class: "btn btn-primary" %>
-    <%= link_to "Cancel",
-    (@client.persisted? ? client_path(@client) : clients_path),
-    class: "btn btn-secondary" %>
+    <div class="flex gap-2 mt-4">
+      <%= f.submit class: "btn btn-primary" %>
+      <%= link_to "Cancel",
+      (@client.persisted? ? client_path(@client) : clients_path),
+      class: "btn btn-secondary" %>
+    </div>
   </div>
 <% end %>

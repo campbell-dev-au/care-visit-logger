@@ -1,11 +1,11 @@
 <% content_for :title, "Care Visits - #{@client.full_name}" %>
 
-<div class="page-actions">
-  <%= link_to "← Back to #{@client.full_name}", client_path(@client) %>
+<div class="mb-6">
+  <%= link_to "← Back to #{@client.full_name}", client_path(@client), class: "link link-primary" %>
 </div>
 
-<div class="card-header">
-  <h1>Care Visits for
+<div class="flex justify-between items-center mb-6">
+  <h1 class="text-3xl font-bold">Care Visits for
     <%= @client.full_name %></h1>
   <%= link_to "Log New Visit",
   new_client_care_visit_path(@client),
@@ -13,40 +13,46 @@
 </div>
 
 <% if @care_visits.any? %>
-  <table>
-    <thead>
-      <tr>
-        <th>Date</th>
-        <th>Time</th>
-        <th>Type</th>
-        <th>Duration</th>
-        <th>Tasks</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      <% @care_visits.each do |visit| %>
+  <div class="overflow-x-auto">
+    <table class="table table-zebra">
+      <thead>
         <tr>
-          <td><%= visit.formatted_date %></td>
-          <td><%= visit.time_range %></td>
-          <td><%= visit.visit_type %></td>
-          <td><%= visit.duration_display %></td>
-          <td><%= truncate(visit.tasks_completed, length: 40) %></td>
-          <td>
-            <%= link_to "View",
-            client_care_visit_path(@client, visit),
-            class: "btn btn-secondary btn-sm" %>
-            <%= link_to "Edit",
-            edit_client_care_visit_path(@client, visit),
-            class: "btn btn-secondary btn-sm" %>
-          </td>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Type</th>
+          <th>Duration</th>
+          <th>Tasks</th>
+          <th>Actions</th>
         </tr>
-      <% end %>
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        <% @care_visits.each do |visit| %>
+          <tr>
+            <td><%= visit.formatted_date %></td>
+            <td><%= visit.time_range %></td>
+            <td><%= visit.visit_type %></td>
+            <td><%= visit.duration_display %></td>
+            <td><%= truncate(visit.tasks_completed, length: 40) %></td>
+            <td>
+              <div class="flex gap-2">
+                <%= link_to "View",
+                client_care_visit_path(@client, visit),
+                class: "btn btn-secondary btn-sm" %>
+                <%= link_to "Edit",
+                edit_client_care_visit_path(@client, visit),
+                class: "btn btn-secondary btn-sm" %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
 <% else %>
-  <div class="card">
-    <p>No care visits recorded for this client yet.</p>
-    <p><%= link_to "Log the first visit", new_client_care_visit_path(@client) %></p>
+  <div class="card bg-base-100 shadow-xl">
+    <div class="card-body">
+      <p>No care visits recorded for this client yet.</p>
+      <p><%= link_to "Log the first visit", new_client_care_visit_path(@client), class: "link link-primary" %></p>
+    </div>
   </div>
 <% end %>

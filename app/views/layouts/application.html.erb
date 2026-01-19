@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,34 +9,41 @@
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+
+    <%= stylesheet_link_tag "tailwind", "inter-font", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
-
-    <style>
-      <%= render 'layouts/styles' %>
-    </style>
   </head>
 
-  <body>
-    <header class="site-header">
-      <nav class="container">
-        <div class="nav-brand">
-          <%= link_to "Care Visit Logger", root_path %>
+  <body class="min-h-screen flex flex-col">
+    <div class="navbar bg-primary text-primary-content">
+      <div class="container mx-auto">
+        <div class="flex-1">
+          <%= link_to "Care Visit Logger", root_path, class: "btn btn-ghost text-xl" %>
         </div>
-        <div class="nav-links">
-          <%= link_to "Home", root_path %>
-          <%= link_to "Clients", clients_path %>
+        <div class="flex-none">
+          <ul class="menu menu-horizontal px-1">
+            <li><%= link_to "Home", root_path %></li>
+            <li><%= link_to "Clients", clients_path %></li>
+          </ul>
         </div>
-      </nav>
-    </header>
+      </div>
+    </div>
 
-    <main class="container">
+    <main class="container mx-auto px-4 flex-1 py-8">
       <%= render "layouts/flash_messages" %>
       <%= yield %>
     </main>
 
-    <footer class="site-footer">
-      <div class="container">
+    <footer class="footer footer-center bg-base-300 text-base-content p-4 mt-auto">
+      <div class="container mx-auto">
         <p>&copy;
           <%= Date.today.year %>
           Care Visit Logger - Rails Practice Project</p>

@@ -1,79 +1,85 @@
 <% content_for :title, "Dashboard" %>
 
-<h1>Care Visit Logger</h1>
-<p class="text-muted">Track and manage care visits for aged care clients</p>
+<h1 class="text-3xl font-bold mb-2">Care Visit Logger</h1>
+<p class="text-base-content/70 mb-6">Track and manage care visits for aged care clients</p>
 
-<div class="stats-grid">
-  <div class="stat-card">
-    <div class="stat-value"><%= @total_clients %></div>
-    <div class="stat-label">Total Clients</div>
+<div class="stats shadow mb-8">
+  <div class="stat">
+    <div class="stat-value text-primary"><%= @total_clients %></div>
+    <div class="stat-title">Total Clients</div>
   </div>
 
-  <div class="stat-card">
-    <div class="stat-value"><%= @total_visits %></div>
-    <div class="stat-label">Total Visits</div>
+  <div class="stat">
+    <div class="stat-value text-primary"><%= @total_visits %></div>
+    <div class="stat-title">Total Visits</div>
   </div>
 
-  <div class="stat-card">
-    <div class="stat-value"><%= @visits_today %></div>
-    <div class="stat-label">Visits Today</div>
+  <div class="stat">
+    <div class="stat-value text-primary"><%= @visits_today %></div>
+    <div class="stat-title">Visits Today</div>
   </div>
 
-  <div class="stat-card">
-    <div class="stat-value"><%= @visits_this_week %></div>
-    <div class="stat-label">This Week</div>
+  <div class="stat">
+    <div class="stat-value text-primary"><%= @visits_this_week %></div>
+    <div class="stat-title">This Week</div>
   </div>
 </div>
 
-<div class="card">
-  <div class="card-header">
-    <h2>Recent Visits</h2>
-    <%= link_to "View All Clients", clients_path, class: "btn btn-secondary" %>
-  </div>
+<div class="card bg-base-100 shadow-xl mb-6">
+  <div class="card-body">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="card-title text-2xl">Recent Visits</h2>
+      <%= link_to "View All Clients", clients_path, class: "btn btn-secondary" %>
+    </div>
 
-  <% if @recent_visits.any? %>
-    <table>
-      <thead>
-        <tr>
-          <th>Client</th>
-          <th>Date</th>
-          <th>Type</th>
-          <th>Duration</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        <% @recent_visits.each do |visit| %>
-          <tr>
-            <td><%= link_to visit.client.full_name, client_path(visit.client) %></td>
-            <td>
-              <%= visit.visit_date.strftime("%d/%m/%Y") %>
-              <span class="text-muted">
-                <%= visit.arrival_time.strftime("%H:%M") %>
-              </span>
-            </td>
-            <td><%= visit.visit_type %></td>
-            <td><%= visit.duration_display %></td>
-            <td>
-              <%= link_to "View",
-              client_care_visit_path(visit.client, visit),
-              class: "btn btn-secondary btn-sm" %>
-            </td>
-          </tr>
-        <% end %>
-      </tbody>
-    </table>
-  <% else %>
-    <p>No care visits recorded yet.</p>
-    <p><%= link_to "Add your first client", new_client_path %>
-      to get started.</p>
-  <% end %>
+    <% if @recent_visits.any? %>
+      <div class="overflow-x-auto">
+        <table class="table table-zebra">
+          <thead>
+            <tr>
+              <th>Client</th>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Duration</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @recent_visits.each do |visit| %>
+              <tr>
+                <td><%= link_to visit.client.full_name, client_path(visit.client), class: "link link-primary" %></td>
+                <td>
+                  <%= visit.visit_date.strftime("%d/%m/%Y") %>
+                  <span class="text-base-content/70">
+                    <%= visit.arrival_time.strftime("%H:%M") %>
+                  </span>
+                </td>
+                <td><%= visit.visit_type %></td>
+                <td><%= visit.duration_display %></td>
+                <td>
+                  <%= link_to "View",
+                  client_care_visit_path(visit.client, visit),
+                  class: "btn btn-secondary btn-sm" %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <p>No care visits recorded yet.</p>
+      <p><%= link_to "Add your first client", new_client_path, class: "link link-primary" %>
+        to get started.</p>
+    <% end %>
+  </div>
 </div>
 
-<div class="card">
-  <h2>Quick Actions</h2>
-  <div class="actions">
-    <%= link_to "Add New Client", new_client_path, class: "btn btn-primary" %>
-    <%= link_to "View All Clients", clients_path, class: "btn btn-secondary" %>
+<div class="card bg-base-100 shadow-xl">
+  <div class="card-body">
+    <h2 class="card-title text-2xl mb-4">Quick Actions</h2>
+    <div class="flex gap-4">
+      <%= link_to "Add New Client", new_client_path, class: "btn btn-primary" %>
+      <%= link_to "View All Clients", clients_path, class: "btn btn-secondary" %>
+    </div>
   </div>
 </div>
