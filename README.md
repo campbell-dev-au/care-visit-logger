@@ -49,5 +49,6 @@ rails db:create db:migrate db:seed
 
 # Start the server
 rails server
+```
 
 Visit `http://localhost:3000` to use the application.
