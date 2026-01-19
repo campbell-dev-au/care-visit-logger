@@ -38,17 +38,20 @@ This application covers core Rails concepts including:
 
 ```bash
 # Clone the repository
-git clone https://github.com/campbell-dev-au/care_visit_logger.git
-cd care_visit_logger
+git clone https://github.com/campbell-dev-au/care-visit-logger.git
+cd care-visit-logger
 
-# Install dependencies
+# Install Ruby dependencies
 bundle install
 
 # Setup database
 rails db:create db:migrate db:seed
 
-# Start the server
-rails server
+# Build CSS (initial build required)
+rails tailwindcss:build
+
+# Start the development server
+bin/dev
 ```
 
 Visit `http://localhost:3000` to use the application.
