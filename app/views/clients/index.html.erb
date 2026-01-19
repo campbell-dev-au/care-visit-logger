@@ -1,2 +1,47 @@
-<h1>Clients#index</h1>
-<p>Find me in app/views/clients/index.html.erb</p>
+<% content_for :title, "Clients" %>
+
+<div class="card-header">
+  <h1>Clients</h1>
+  <%= link_to "New Client", new_client_path, class: "btn btn-primary" %>
+</div>
+
+<% if @clients.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Date of Birth</th>
+        <th>Phone</th>
+        <th>Visits</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @clients.each do |client| %>
+        <tr>
+          <td>
+            <%= link_to client.full_name, client_path(client) %>
+          </td>
+          <td>
+            <%= client.date_of_birth&.strftime("%d/%m/%Y") %>
+            <% if client.age %>
+              <span class="text-muted">(<%= client.age %>
+                years)</span>
+            <% end %>
+          </td>
+          <td><%= client.phone %></td>
+          <td><%= client.care_visits.count %></td>
+          <td>
+            <%= link_to "View", client_path(client), class: "btn btn-secondary btn-sm" %>
+            <%= link_to "Edit", edit_client_path(client), class: "btn btn-secondary btn-sm" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <div class="card">
+    <p>No clients yet.
+      <%= link_to "Add your first client", new_client_path %>.</p>
+  </div>
+<% end %>

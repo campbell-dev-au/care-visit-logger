@@ -1,2 +1,67 @@
-<h1>CareVisits#show</h1>
-<p>Find me in app/views/care_visits/show.html.erb</p>
+<% content_for :title, "Visit - #{@client.full_name}" %>
+
+<div class="page-actions">
+  <%= link_to "← Back to #{@client.full_name}", client_path(@client) %>
+</div>
+
+<div class="card">
+  <h1>Care Visit</h1>
+  <p class="text-muted">Client:
+    <%= link_to @client.full_name, client_path(@client) %></p>
+
+  <div class="info-pair">
+    <span class="info-label">Date:</span>
+    <span class="info-value"><%= @care_visit.formatted_date %></span>
+  </div>
+
+  <div class="info-pair">
+    <span class="info-label">Time:</span>
+    <span class="info-value"><%= @care_visit.time_range %></span>
+  </div>
+
+  <div class="info-pair">
+    <span class="info-label">Duration:</span>
+    <span class="info-value"><%= @care_visit.duration_display %></span>
+  </div>
+
+  <div class="info-pair">
+    <span class="info-label">Visit Type:</span>
+    <span class="info-value"><%= @care_visit.visit_type %></span>
+  </div>
+
+  <% if @care_visit.tasks_completed.present? %>
+    <div class="info-pair">
+      <span class="info-label">Tasks Completed:</span>
+      <div class="info-value"><%= simple_format(@care_visit.tasks_completed) %></div>
+    </div>
+  <% end %>
+
+  <% if @care_visit.notes.present? %>
+    <div class="info-pair">
+      <span class="info-label">Notes:</span>
+      <div class="info-value"><%= simple_format(@care_visit.notes) %></div>
+    </div>
+  <% end %>
+
+  <p class="text-muted mt-2">
+    Recorded
+    <%= time_ago_in_words(@care_visit.created_at) %>
+    ago
+  </p>
+
+  <div class="actions">
+    <%= link_to "Edit",
+    edit_client_care_visit_path(@client, @care_visit),
+    class: "btn btn-secondary" %>
+    <%= link_to "Delete",
+    client_care_visit_path(@client, @care_visit),
+    data: {
+      turbo_method: :delete,
+      turbo_confirm: "Are you sure?",
+    },
+    class: "btn btn-danger" %>
+    <%= link_to "Log Another Visit",
+    new_client_care_visit_path(@client),
+    class: "btn btn-primary" %>
+  </div>
+</div>

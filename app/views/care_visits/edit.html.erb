@@ -1,2 +1,16 @@
-<h1>CareVisits#edit</h1>
-<p>Find me in app/views/care_visits/edit.html.erb</p>
+<% content_for :title, "Edit Visit - #{@client.full_name}" %>
+
+<div class="page-actions">
+  <%= link_to "← Back to Visit", client_care_visit_path(@client, @care_visit) %>
+</div>
+
+<div class="card">
+  <h1>Edit Care Visit</h1>
+  <p class="text-muted">
+    Client:
+    <%= @client.full_name %>
+    |
+    <%= @care_visit.formatted_date %>
+  </p>
+  <%= render "form" %>
+</div>

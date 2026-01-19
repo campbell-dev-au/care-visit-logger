@@ -1,2 +1,10 @@
-<h1>Clients#edit</h1>
-<p>Find me in app/views/clients/edit.html.erb</p>
+<% content_for :title, "Edit #{@client.full_name}" %>
+
+<div class="page-actions">
+  <%= link_to "← Back to Client", client_path(@client) %>
+</div>
+
+<div class="card">
+  <h1>Edit Client</h1>
+  <%= render "form" %>
+</div>

@@ -1,2 +1,12 @@
-<h1>CareVisits#new</h1>
-<p>Find me in app/views/care_visits/new.html.erb</p>
+<% content_for :title, "Log Visit - #{@client.full_name}" %>
+
+<div class="page-actions">
+  <%= link_to "← Back to #{@client.full_name}", client_path(@client) %>
+</div>
+
+<div class="card">
+  <h1>Log Care Visit</h1>
+  <p class="text-muted">Client:
+    <%= @client.full_name %></p>
+  <%= render "form" %>
+</div>

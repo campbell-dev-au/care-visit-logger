@@ -1,2 +1,10 @@
-<h1>Clients#new</h1>
-<p>Find me in app/views/clients/new.html.erb</p>
+<% content_for :title, "New Client" %>
+
+<div class="page-actions">
+  <%= link_to "← Back to Clients", clients_path %>
+</div>
+
+<div class="card">
+  <h1>New Client</h1>
+  <%= render "form" %>
+</div>

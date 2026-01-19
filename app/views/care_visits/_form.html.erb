@@ -1,0 +1,64 @@
+<%= form_with model: [@client, @care_visit], class: "care-visit-form" do |f| %>
+  <% if @care_visit.errors.any? %>
+    <div class="error-messages">
+      <strong><%= pluralize(@care_visit.errors.count, "error") %>
+        prevented this visit from being saved:</strong>
+      <ul>
+        <% @care_visit.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= f.label :visit_date %>
+    <%= f.date_field :visit_date, required: true %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :arrival_time %>
+    <%= f.time_field :arrival_time, required: true %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :departure_time %>
+    <%= f.time_field :departure_time %>
+    <small class="text-muted">Leave blank if visit is still in progress</small>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :visit_type %>
+    <%= f.select :visit_type,
+             CareVisit::VISIT_TYPES.map { |t| [t, t] },
+             { prompt: "Select visit type..." },
+             { required: true } %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :tasks_completed %>
+    <%= f.text_area :tasks_completed,
+                rows: 4,
+                placeholder: "List tasks completed during this visit..." %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :notes %>
+    <%= f.text_area :notes,
+                rows: 3,
+                placeholder: "Any observations, concerns, or comments..." %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit class: "btn btn-primary" %>
+    <%= link_to "Cancel",
+    (
+      if @care_visit.persisted?
+        client_care_visit_path(@client, @care_visit)
+      else
+        client_path(@client)
+      end
+    ),
+    class: "btn btn-secondary" %>
+  </div>
+<% end %>

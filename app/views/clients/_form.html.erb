@@ -1,0 +1,55 @@
+<%= form_with model: @client, class: "client-form" do |f| %>
+  <% if @client.errors.any? %>
+    <div class="error-messages">
+      <strong><%= pluralize(@client.errors.count, "error") %>
+        prevented this client from being saved:</strong>
+      <ul>
+        <% @client.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= f.label :first_name %>
+    <%= f.text_field :first_name, required: true %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :last_name %>
+    <%= f.text_field :last_name, required: true %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :date_of_birth %>
+    <%= f.date_field :date_of_birth, required: true %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :phone %>
+    <%= f.telephone_field :phone, placeholder: "0412 345 678" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :address %>
+    <%= f.text_area :address,
+                rows: 3,
+                placeholder: "Street address, suburb, state, postcode" %>
+  </div>
+
+  <div class="form-group">
+    <%= f.label :care_notes %>
+    <%= f.text_area :care_notes,
+                rows: 4,
+                placeholder:
+                  "Special requirements, medical conditions, preferences..." %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit class: "btn btn-primary" %>
+    <%= link_to "Cancel",
+    (@client.persisted? ? client_path(@client) : clients_path),
+    class: "btn btn-secondary" %>
+  </div>
+<% end %>
