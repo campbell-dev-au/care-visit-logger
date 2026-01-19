@@ -1,5 +1,6 @@
 class ClientsController < ApplicationController
   before_action :set_client, only: [ :show, :edit, :update, :destroy ]
+  rescue_from ActiveRecord::RecordNotFound, with: :not_found
 
   # GET /clients
   def index
@@ -65,5 +66,11 @@ class ClientsController < ApplicationController
       :address,
       :care_notes
     )
+  end
+
+  def not_found
+    render file: Rails.public_path.join("404.html"),
+      status: :not_found,
+      layout: false
   end
 end
