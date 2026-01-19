@@ -27,8 +27,12 @@ class CareVisit < ApplicationRecord
 
   # Scopes
   scope :recent, -> { order(visit_date: :desc, arrival_time: :desc) }
-  scope :today, -> { where(visit_date: Date.today) }
-  scope :this_week, -> { where(visit_date: Date.today.beginning_of_week..Date.today.end_of_week) }
+  scope :today, -> { where(visit_date: Date.current) }
+  scope :this_week, -> {
+    start_of_week = Date.current.beginning_of_week
+    end_of_week = Date.current.end_of_week
+    where(visit_date: start_of_week..end_of_week)
+  }
   scope :by_type, ->(type) { where(visit_type: type) }
 
   # Instance methods

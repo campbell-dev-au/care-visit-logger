@@ -7,5 +7,6 @@ class HomeController < ApplicationController
     @total_clients = Client.count
     @total_visits = CareVisit.count
     @visits_today = CareVisit.today.count
+    @visits_this_week = CareVisit.this_week.count
   end
 end

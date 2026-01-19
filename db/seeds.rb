@@ -130,7 +130,13 @@ sample_notes = [
 # Create visits for each client over the past 30 days
 clients.each do |client|
   rand(5..12).times do
-    visit_date = rand(30).days.ago.to_date
+    # Mix of dates: some today, some this week, some in the past
+    days_ago = case rand(100)
+    when 0..10 then 0  # 10% chance of today
+    when 11..30 then rand(7)  # 20% chance of this week
+    else rand(30)  # 70% chance of past 30 days
+    end
+    visit_date = days_ago.days.ago.to_date
     arrival_hour = rand(7..16)
     arrival_minute = [ 0, 15, 30, 45 ].sample
     arrival_time = Time.zone.local(

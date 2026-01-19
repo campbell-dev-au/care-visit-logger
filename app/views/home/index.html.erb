@@ -1,2 +1,79 @@
-<h1>Home#index</h1>
-<p>Find me in app/views/home/index.html.erb</p>
+<% content_for :title, "Dashboard" %>
+
+<h1>Care Visit Logger</h1>
+<p class="text-muted">Track and manage care visits for aged care clients</p>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-value"><%= @total_clients %></div>
+    <div class="stat-label">Total Clients</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-value"><%= @total_visits %></div>
+    <div class="stat-label">Total Visits</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-value"><%= @visits_today %></div>
+    <div class="stat-label">Visits Today</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-value"><%= @visits_this_week %></div>
+    <div class="stat-label">This Week</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <h2>Recent Visits</h2>
+    <%= link_to "View All Clients", clients_path, class: "btn btn-secondary" %>
+  </div>
+
+  <% if @recent_visits.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th>Client</th>
+          <th>Date</th>
+          <th>Type</th>
+          <th>Duration</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @recent_visits.each do |visit| %>
+          <tr>
+            <td><%= link_to visit.client.full_name, client_path(visit.client) %></td>
+            <td>
+              <%= visit.visit_date.strftime("%d/%m/%Y") %>
+              <span class="text-muted">
+                <%= visit.arrival_time.strftime("%H:%M") %>
+              </span>
+            </td>
+            <td><%= visit.visit_type %></td>
+            <td><%= visit.duration_display %></td>
+            <td>
+              <%= link_to "View",
+              client_care_visit_path(visit.client, visit),
+              class: "btn btn-secondary btn-sm" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>No care visits recorded yet.</p>
+    <p><%= link_to "Add your first client", new_client_path %>
+      to get started.</p>
+  <% end %>
+</div>
+
+<div class="card">
+  <h2>Quick Actions</h2>
+  <div class="actions">
+    <%= link_to "Add New Client", new_client_path, class: "btn btn-primary" %>
+    <%= link_to "View All Clients", clients_path, class: "btn btn-secondary" %>
+  </div>
+</div>
